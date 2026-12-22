@@ -1,0 +1,140 @@
+{
+    "title": "The Forgotten Manor",
+    "intro": "Rain lashes the road when you catch sight of the old manor. The front door creaks and gives way at your touch. Inside, the silence seems to be waiting for you.",
+    "startRoom": "hall",
+
+    "doors": [
+        {
+            "id": "iron_door",
+            "name": "iron door",
+            "aliases": ["door"],
+            "description": "A heavy iron door, covered in rust. There is an old lock in the middle.",
+            "locked": true,
+            "open": false,
+            "keyId": "iron_key"
+        }
+    ],
+
+    "rooms": [
+        {
+            "id": "hall",
+            "name": "Entrance Hall",
+            "description": "A dusty, high-ceilinged hall. A fireplace crackles against the west wall, casting dancing shadows. To the north, a dark archway leads to another room. To the east stands a heavy iron door.",
+            "exits": [
+                { "direction": "north", "to": "library" },
+                { "direction": "east", "to": "cellar", "door": "iron_door" }
+            ],
+            "items": [
+                {
+                    "id": "fireplace",
+                    "type": "light",
+                    "name": "fireplace",
+                    "aliases": ["fire", "hearth"],
+                    "description": "Logs burn eagerly in the hearth.",
+                    "lit": true,
+                    "takeable": false,
+                    "scenery": true
+                },
+                {
+                    "id": "torch",
+                    "type": "light",
+                    "name": "torch",
+                    "description": "A piece of wood with its tip wrapped in oil-soaked cloth.",
+                    "lit": false,
+                    "needsIgniter": true
+                },
+                {
+                    "id": "note",
+                    "type": "item",
+                    "name": "note",
+                    "aliases": ["paper", "letter"],
+                    "description": "In shaky handwriting it reads: \"The key sleeps among the books, where the light does not reach.\""
+                }
+            ]
+        },
+        {
+            "id": "library",
+            "name": "Library",
+            "dark": true,
+            "darkDescription": "It is pitch black. You smell old paper, but you can't see your own hand.",
+            "description": "Towering shelves packed with mouldy books stretch up to the ceiling. In the middle, on an oak table, stands a silver candelabra.",
+            "exits": [
+                { "direction": "south", "to": "hall" }
+            ],
+            "items": [
+                {
+                    "id": "candelabra",
+                    "type": "light",
+                    "name": "candelabra",
+                    "aliases": ["silver candelabra", "candles"],
+                    "description": "A silver candelabra holding five half-burnt candles.",
+                    "lit": false,
+                    "needsIgniter": true,
+                    "takeable": false,
+                    "scenery": true
+                },
+                {
+                    "id": "iron_key",
+                    "type": "key",
+                    "name": "iron key",
+                    "aliases": ["key"],
+                    "description": "A large, rusty key.",
+                    "keyId": "iron_key"
+                }
+            ]
+        },
+        {
+            "id": "cellar",
+            "name": "Cellar",
+            "description": "A damp cellar, lit by an oil lamp hanging from the ceiling. Dusty bottles fill crooked shelves.",
+            "exits": [
+                { "direction": "west", "to": "hall", "door": "iron_door" }
+            ],
+            "npcs": ["old_man"]
+        }
+    ],
+
+    "npcs": [
+        {
+            "id": "old_man",
+            "name": "old man",
+            "aliases": ["man", "guardian", "keeper"],
+            "description": "A man with a long beard and tired eyes, sitting on a stool.",
+            "dialogue": "dlg_old_man"
+        }
+    ],
+
+    "dialogues": [
+        {
+            "id": "dlg_old_man",
+            "start": "start",
+            "nodes": [
+                {
+                    "id": "start",
+                    "text": "Ah... someone finally managed to open that door. Nobody has come down here in years.",
+                    "choices": [
+                        { "text": "Who are you?", "next": "who" },
+                        { "text": "What is this place?", "next": "place" },
+                        { "text": "Goodbye.", "next": "" }
+                    ]
+                },
+                {
+                    "id": "who",
+                    "text": "I am the old keeper of this manor. Or what's left of him.",
+                    "choices": [
+                        { "text": "What happened here?", "next": "place" },
+                        { "text": "I have to go.", "next": "" }
+                    ]
+                },
+                {
+                    "id": "place",
+                    "text": "They say the walls of this house hold stories... literally. But that's a tale for another day.",
+                    "choices": [
+                        { "text": "Back to the beginning.", "next": "start" },
+                        { "text": "Goodbye.", "next": "" }
+                    ]
+                }
+            ]
+        }
+    ]
+}
