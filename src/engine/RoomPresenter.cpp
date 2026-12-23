@@ -12,15 +12,16 @@ namespace sw {
 QString RoomPresenter::describe(const Room& room, const Player& observer)
 {
     QStringList lines;
-    lines << QStringLiteral("== %1 ==").arg(room.name());
+    lines << QStringLiteral("==== %1 ====").arg(room.name());
 
     if (!room.isLit(observer.inventory())) {
-        lines << room.darkDescription();
+        lines << QString() << room.darkDescription();
         return lines.join(QLatin1Char('\n'));
     }
 
+    // Blank line before and after the description.
     if (!room.description().isEmpty())
-        lines << room.description();
+        lines << QString() << room.description() << QString();
 
     // Items
     QStringList visibleItems;
