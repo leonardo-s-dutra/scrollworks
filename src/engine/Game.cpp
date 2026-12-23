@@ -25,7 +25,6 @@ int Game::run()
     showIntro();
 
     while (!m_context.quitRequested()) {
-        m_console.println();
         const auto line = m_console.readLine(QStringLiteral("> "));
         if (!line)
             break; // end of input
